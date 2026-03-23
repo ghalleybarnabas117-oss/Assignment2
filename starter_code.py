@@ -32,7 +32,11 @@ def sum_list(numbers):
     # Hint: if len(numbers) == 0, return 0
     # Otherwise, return numbers[0] + sum_list(numbers[1:])
     
-    pass
+    # pass
+    """Recursively sum a list of numbers"""
+    if len(numbers) == 0:
+        return 0
+    return numbers[0] + sum_list(numbers[1:])
 
 # Uncomment to test sum_list
 # print("\nTest sum_list:")
@@ -63,7 +67,13 @@ def count_even(numbers):
     # If first number is even, add 1 to count from rest of list
     # If first number is odd, just return count from rest of list
     
-    pass
+    # pass
+    """Recursively count even numbers in a list"""
+    if len(numbers) == 0:
+        return 0
+    if numbers [0] % 2 == 0:
+        return 1 + count_even(numbers[1:])
+    return count_even(numbers[1:])
 
 # Uncomment to test count_even
 # print("\nTest count_even:")
@@ -95,7 +105,13 @@ def find_strings_with(strings, target):
     # Otherwise, just return results from rest of list
     # Use: if target in strings[0]
     
-    pass
+    # pass
+    """Recursively find the strings containing a target substring"""
+    if len(strings) == 0:
+        return [ ]
+    if target in strings [0]:
+        return [strings[0]] + find_strings_with(strings[1:], target)
+    return find_strings_with(strings[1:], target)
 
 # Uncomment to test find_strings_with
 # print("\nTest find_strings_with:")
@@ -138,9 +154,16 @@ def count_files(directory_path):
     # 3. For each item, is it a file or directory? Recursively handle directories.
     # 4. How do you combine the results?
     
-    pass
+   #  pass
+    """Recursively count all files in a directory tree"""
 
-
+    if os.path.isfile(directory_path):
+     return 1
+    total = 0
+    for entry in os.listdir(directory_path):
+        full_path = os.path.join(directory_path, entry)
+        total += count_files(full_path)
+    return total
 # ============================================================================
 # PART 3: FIND INFECTED FILES
 # ============================================================================
@@ -174,8 +197,20 @@ def find_infected_files(directory_path, extension=".encrypted"):
     # 3. You'll need to build and return a list of matching file paths
     # 4. Use os.path.join() to create full paths
     
-    pass
-
+    # pass
+    """Recursively find all files with a specific extension"""
+    infected_files = []
+    
+    if os.path.isfile(directory_path):
+        if directory_path.endswith(extension):
+            infected_files.append(directory_path)
+        return infected_files
+    
+    for entry in os.listdir(directory_path):
+        full_path = os.path.join(directory_path, entry)
+        infected_files += find_infected_files(full_path, extension)
+    
+    return infected_files
 
 # ============================================================================
 # TESTING & BENCHMARKING
@@ -183,8 +218,8 @@ def find_infected_files(directory_path, extension=".encrypted"):
 
 
 if __name__ == "__main__":
-    print("RECURSION ASSIGNMENT - STARTER CODE")
-    print("Complete the functions above, then run this file to test your work.\n")
+    print("RECURSION ASSIGNMENT  STARTER CODE - starter_code.py:221")
+    print("Complete the functions above, then run this file to test your work.\n - starter_code.py:222")
     
     ## 1. Uncomment to run tests for count_files functions
     # print("Total files (Test Case 1):", count_files("test_cases/case1_flat")) # 5
@@ -207,4 +242,25 @@ if __name__ == "__main__":
 
 
     
-    print("\n⚠ Uncomment the test functions in the main block to run tests!")
+    print("\n⚠ Uncomment the test functions in the main block to run tests! - starter_code.py:245")
+    
+    """Optional testing program"""
+    
+    print("Total files (Test Case 1): - starter_code.py:249", count_files("test_cases/case1_flat")) # 5
+    print("Total files (Test Case 2): - starter_code.py:250", count_files("test_cases/case2_nested")) # 4
+    print("Total files (Test Case 3): - starter_code.py:251", count_files("test_cases/case3_infected")) # 5
+
+    print("Total Infected Files (Test Case 3): - starter_code.py:253", len(find_infected_files("test_cases/case3_infected"))) # 3
+
+# For breached data
+    print("Total files (breach_data): - starter_code.py:256", count_files("breach_data"))
+    print("Total infected files (breach_data): - starter_code.py:257", len(find_infected_files("breach_data")))
+
+# Department-wise
+for dept in ["Finance", "HR", "Sales"]:
+    dept_path = os.path.join("breach_data", dept)
+    if os.path.exists(dept_path):
+        infected_count = len(find_infected_files(dept_path))
+        print(f"{dept} infected files: {infected_count} - starter_code.py:264")
+    else:
+        print(f"{dept} folder does not exist at path: {dept_path} - starter_code.py:266")
